@@ -1,0 +1,324 @@
+/* ============================================================
+CONFIRMACION.CSS — StudyRoom FIUBA
+Estilos de la pantalla de confirmación de reserva.
+============================================================ */
+
+/* ── LAYOUT CENTRADO ─────────────────────────────────────────
+La pantalla de confirmación tiene un layout diferente:
+el contenido principal (card) se centra en la página.
+max-width más angosto que otras páginas para que la card
+no quede demasiado ancha.                                    */
+.confirm-main {
+max-width: 760px;
+}
+
+/* ── CARD PRINCIPAL ──────────────────────────────────────────
+text-align: center → centra el ícono, título y subtítulo.
+La card tiene más padding que las del formulario porque
+es la pantalla final — necesita "respirar" más.
+animation: fadeUp → entrada suave desde abajo.               */
+.confirm-card {
+background: var(--navy-mid);
+border: 1px solid var(--borderf);
+border-radius: var(--radius-xl);
+padding: 3rem 2.5rem 2rem;
+text-align: center;
+margin-bottom: 1.5rem;
+animation: fadeUp 0.4s ease both;
+}
+
+/* ── ÍCONO ANIMADO ───────────────────────────────────────────
+El checkmark usa la animación "pop" que escala desde 0
+hasta su tamaño normal con un efecto elástico.
+cubic-bezier(0.34, 1.56, 0.64, 1) es la curva de la animación:
+- 0.34, 1.56 → overshoots (va un poco más allá del tamaño final)
+- 0.64, 1    → vuelve al tamaño normal suavemente.
+Esto crea el efecto "rebote" característico.                  */
+.confirm-icon {
+width: 80px;
+height: 80px;
+border-radius: 50%;
+background: rgba(123,184,212,0.12);
+border: 2px solid var(--celeste);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 2.2rem;
+margin: 0 auto 1.75rem;
+animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+animation-delay: 0.1s;
+}
+
+@keyframes pop {
+from { transform: scale(0); opacity: 0; }
+to   { transform: scale(1); opacity: 1; }
+}
+
+.confirm-title {
+font-family: 'Syne', sans-serif;
+font-size: 1.6rem;
+font-weight: 800;
+color: var(--blanco);
+margin-bottom: 8px;
+letter-spacing: -0.02em;
+}
+
+.confirm-sub {
+font-size: 0.9rem;
+color: var(--gris-d);
+line-height: 1.6;
+margin-bottom: 1.5rem;
+}
+
+/* ── BADGE DE ESTADO ─────────────────────────────────────────
+Indica el estado actual de la reserva recién creada.
+inline-flex → se ajusta al contenido pero mantiene flex.     */
+.confirm-badge {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: rgba(232,162,58,0.10);
+border: 1px solid rgba(232,162,58,0.30);
+border-radius: 100px;
+padding: 6px 16px;
+font-size: 12px;
+color: var(--naranja-l);
+font-weight: 500;
+margin-bottom: 1.75rem;
+}
+
+/* Punto indicador pulsante — igual al del badge del login      */
+.badge-dot-state {
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: var(--naranja);
+animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50%       { opacity: 0.4; transform: scale(1.4); }
+}
+
+/* ── DETALLES DE LA RESERVA ──────────────────────────────────
+text-align: left → el resumen se lee mejor alineado
+a la izquierda aunque la card esté centrada.                 */
+.confirm-details {
+background: rgba(255,255,255,0.03);
+border: 1px solid var(--border);
+border-radius: var(--radius-md);
+padding: 1.25rem 1.5rem;
+margin-bottom: 1.75rem;
+text-align: left;
+}
+
+/* Filas del detalle — clave a la izquierda, valor a la derecha */
+.detail-row {
+display: flex;
+justify-content: space-between;
+font-size: 13px;
+padding: 6px 0;
+border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.detail-row:last-child {
+border-bottom: none;
+}
+
+.detail-key {
+color: var(--gris-d);
+}
+
+.detail-val {
+color: var(--blanco);
+font-family: 'DM Mono', monospace;
+font-size: 12px;
+}
+
+.detail-val.hl {
+color: var(--celeste-l);
+}
+
+/* ── FLUJO DE ESTADOS VISUAL ─────────────────────────────────
+Muestra los 3 pasos del ciclo de vida de una reserva.
+display: flex alinea los pasos horizontalmente.
+Los pasos futuros se muestran apagados (muted).              */
+.estado-flow-confirm {
+display: flex;
+align-items: center;
+gap: 0;
+margin: 0 auto 2rem;
+max-width: 460px;
+justify-content: center;
+}
+
+.estado-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 6px;
+}
+
+/* Círculo numerado para cada paso */
+.estado-circle {
+width: 36px;
+height: 36px;
+border-radius: 50%;
+background: rgba(123,184,212,0.15);
+border: 2px solid var(--celeste);
+color: var(--celeste-l);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: 'Syne', sans-serif;
+font-size: 14px;
+font-weight: 700;
+}
+
+/* Círculos de pasos futuros — apagados */
+.muted-circle {
+background: rgba(255,255,255,0.03);
+border-color: var(--border);
+color: var(--gris-d);
+}
+
+.estado-info {
+text-align: center;
+}
+
+.estado-nombre {
+font-size: 11px;
+font-weight: 500;
+color: var(--celeste-l);
+font-family: 'DM Mono', monospace;
+}
+
+.muted-text {
+color: var(--gris-d);
+}
+
+.estado-desc {
+font-size: 10px;
+color: var(--gris-d);
+margin-top: 2px;
+}
+
+/* Línea que conecta los círculos */
+.estado-line {
+flex: 1;
+height: 1px;
+background: var(--border);
+margin: 0 8px;
+margin-bottom: 20px;  /* alinea con el centro de los círculos */
+}
+
+/* ── BOTONES DE ACCIÓN ───────────────────────────────────────
+display: flex + gap + justify-content: center centra los
+dos botones lado a lado.                                     */
+.confirm-actions {
+display: flex;
+gap: 10px;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+/* ── HISTORIAL DE RESERVAS ───────────────────────────────────
+Sección debajo de la card principal que muestra las reservas
+anteriores del usuario.                                      */
+.historial-section {
+animation: fadeUp 0.4s 0.2s ease both;
+}
+
+.historial-title {
+font-family: 'Syne', sans-serif;
+font-size: 1rem;
+font-weight: 700;
+color: var(--blanco);
+margin-bottom: 1rem;
+}
+
+/* Lista de reservas previas */
+.historial-list {
+display: flex;
+flex-direction: column;
+gap: 1px;
+background: var(--border);
+border: 1px solid var(--border);
+border-radius: var(--radius-lg);
+overflow: hidden;
+}
+
+/* Fila del historial — cada reserva anterior */
+.historial-item {
+background: var(--navy-mid);
+padding: 1rem 1.25rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 1rem;
+transition: background 0.15s;
+}
+
+.historial-item:hover {
+background: var(--navy-light);
+}
+
+.hist-info {
+display: flex;
+flex-direction: column;
+gap: 3px;
+}
+
+.hist-sala {
+font-size: 13px;
+font-weight: 500;
+color: var(--blanco);
+}
+
+.hist-fecha {
+font-size: 11px;
+color: var(--gris-d);
+font-family: 'DM Mono', monospace;
+}
+
+.hist-actions {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+/* Botón de cancelar reserva histórica */
+.btn-cancel-res {
+font-size: 10px;
+padding: 4px 10px;
+border-radius: 5px;
+border: 1px solid var(--border);
+background: transparent;
+color: var(--gris-d);
+cursor: pointer;
+font-family: 'DM Sans', sans-serif;
+transition: all 0.15s;
+}
+
+.btn-cancel-res:hover {
+border-color: var(--error);
+color: var(--error-l);
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────*/
+@media (max-width: 600px) {
+.confirm-card {
+padding: 2rem 1.25rem 1.5rem;
+}
+.estado-flow-confirm {
+gap: 4px;
+}
+.confirm-actions {
+flex-direction: column;
+}
+.confirm-actions a {
+text-align: center;
+justify-content: center;
+}
+}

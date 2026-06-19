@@ -1,0 +1,353 @@
+/* ============================================================
+RESERVA.CSS — StudyRoom FIUBA
+Estilos del formulario de reserva.
+============================================================ */
+
+/* ── LAYOUT DE DOS COLUMNAS ──────────────────────────────────
+display: grid con dos columnas:
+- 1fr: columna izquierda (formulario) ocupa el espacio libre
+- 360px: columna derecha (resumen) tiene ancho fijo
+align-items: start → el resumen no se estira si el form
+es más alto que él.
+gap: espacio entre las dos columnas.                         */
+.reserva-layout {
+display: grid;
+grid-template-columns: 1fr 360px;
+gap: 1.5rem;
+align-items: start;
+}
+
+/* ── COLUMNA DE FORMULARIO ───────────────────────────────────
+display: flex + flex-direction: column apila los bloques
+(form-cards) uno debajo del otro.                           */
+.reserva-form-col {
+display: flex;
+flex-direction: column;
+gap: 1rem;
+}
+
+/* ── BLOQUES DEL FORMULARIO ──────────────────────────────────
+Cada bloque agrupa campos relacionados (fecha, horario, etc).
+animation: fadeUp + delay escalonan la aparición de cada
+bloque al cargar la página.                                  */
+.form-card {
+background: rgba(255,255,255,0.03);
+border: 1px solid var(--border);
+border-radius: var(--radius-lg);
+padding: 1.5rem;
+animation: fadeUp 0.35s ease both;
+}
+
+/* delay-i se setea inline en el HTML para escalonar           */
+.form-card:nth-child(1) { animation-delay: 0.05s; }
+.form-card:nth-child(2) { animation-delay: 0.10s; }
+.form-card:nth-child(3) { animation-delay: 0.15s; }
+.form-card:nth-child(4) { animation-delay: 0.20s; }
+
+/* Título de cada bloque — con emoji e ícono                   */
+.form-card-title {
+font-family: 'Syne', sans-serif;
+font-size: 0.95rem;
+font-weight: 700;
+color: var(--blanco);
+margin-bottom: 1.1rem;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+/* ── GRUPOS DE CAMPOS ────────────────────────────────────────
+Espaciado consistente entre label + input.                   */
+.form-group {
+margin-bottom: 1rem;
+}
+
+.form-group:last-child {
+margin-bottom: 0;
+}
+
+.form-label {
+display: block;
+font-size: 10.5px;
+color: var(--gris-d);
+margin-bottom: 6px;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+font-family: 'DM Mono', monospace;
+}
+
+/* Estilo compartido para input y select del formulario        */
+.form-input-field {
+width: 100%;
+padding: 10px 13px;
+background: rgba(255,255,255,0.04);
+border: 1px solid var(--border);
+border-radius: var(--radius-sm);
+color: var(--blanco);
+font-size: 14px;
+font-family: 'DM Sans', sans-serif;
+outline: none;
+transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-input-field:focus {
+border-color: var(--celeste);
+box-shadow: 0 0 0 3px rgba(123,184,212,0.10);
+}
+
+.form-input-field::placeholder {
+color: var(--gris-d);
+}
+
+.form-input-field option {
+background: var(--navy-mid);
+}
+
+/* ── GRID 2 COLUMNAS DENTRO DE UN BLOQUE ────────────────────
+Para fecha y cantidad de personas lado a lado.               */
+.form-grid-2 {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+
+/* ── MENSAJES DE VALIDACIÓN ──────────────────────────────────
+Se muestran/ocultan con JS según el resultado de validar.
+Usan display: flex para alinear el ícono y el texto.        */
+.val-msg {
+display: flex;
+align-items: center;
+gap: 6px;
+font-size: 11px;
+padding: 7px 10px;
+border-radius: var(--radius-sm);
+margin-top: 8px;
+}
+
+.val-ok {
+background: rgba(123,184,212,0.08);
+color: var(--celeste-l);
+}
+
+.val-warn {
+background: rgba(232,162,58,0.10);
+color: var(--naranja-l);
+}
+
+/* ── SLOTS DE HORARIO ────────────────────────────────────────
+Grid de 3 columnas para los horarios disponibles.
+Cada slot es un botón que el usuario puede seleccionar.      */
+.time-slots {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+margin-top: 6px;
+}
+
+.time-slot {
+padding: 9px 6px;
+border-radius: var(--radius-sm);
+border: 1px solid var(--border);
+background: transparent;
+text-align: center;
+cursor: pointer;
+font-size: 11px;
+font-family: 'DM Mono', monospace;
+color: var(--gris-m);
+transition: all 0.15s;
+}
+
+.time-slot:hover {
+border-color: var(--celeste);
+color: var(--celeste-l);
+}
+
+/* Estado seleccionado → celeste con fondo suave               */
+.time-slot.selected {
+background: rgba(123,184,212,0.15);
+border-color: var(--celeste);
+color: var(--celeste-l);
+font-weight: 500;
+}
+
+/* Estado ocupado → tachado y sin interacción                  */
+.time-slot.taken {
+opacity: 0.35;
+cursor: not-allowed;
+text-decoration: line-through;
+color: var(--gris-d);
+}
+
+/* ── COLUMNA DE RESUMEN ──────────────────────────────────────
+position: sticky + top hace que el resumen "flote"
+cuando el usuario hace scroll en el formulario.
+Se queda visible dentro del viewport.                        */
+.resumen-col {
+position: sticky;
+top: 74px;  /* altura del navbar + pequeño gap               */
+}
+
+/* Card del resumen con borde más marcado que el formulario     */
+.resumen-card {
+background: rgba(255,255,255,0.03);
+border: 1px solid var(--borderf);
+border-radius: var(--radius-lg);
+padding: 1.5rem;
+animation: fadeUp 0.35s 0.1s ease both;
+}
+
+.resumen-title {
+font-family: 'Syne', sans-serif;
+font-size: 0.95rem;
+font-weight: 700;
+color: var(--blanco);
+margin-bottom: 1rem;
+padding-bottom: 0.75rem;
+border-bottom: 1px solid var(--border);
+}
+
+/* ── FILAS DEL RESUMEN ───────────────────────────────────────
+justify-content: space-between separa key y valor.          */
+.resumen-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 12px;
+padding: 6px 0;
+border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.resumen-row:last-child {
+border-bottom: none;
+}
+
+.resumen-key {
+color: var(--gris-d);
+}
+
+.resumen-val {
+color: var(--blanco);
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+}
+
+/* Los valores destacados se muestran en celeste               */
+.resumen-val.hl {
+color: var(--celeste-l);
+}
+
+/* ── FLUJO DE ESTADOS ────────────────────────────────────────
+Muestra la progresión de estados de la reserva.              */
+.estado-section {
+margin-top: 1.25rem;
+}
+
+.estado-label {
+font-size: 10px;
+color: var(--gris-d);
+text-transform: uppercase;
+letter-spacing: 0.07em;
+font-family: 'DM Mono', monospace;
+margin-bottom: 8px;
+}
+
+.estado-flow {
+display: flex;
+align-items: center;
+gap: 6px;
+background: rgba(123,184,212,0.04);
+border-radius: var(--radius-sm);
+padding: 10px;
+}
+
+.estado-node {
+font-size: 10px;
+padding: 4px 10px;
+border-radius: 100px;
+font-family: 'DM Mono', monospace;
+white-space: nowrap;
+}
+
+.estado-pending {
+background: rgba(232,162,58,0.15);
+color: var(--naranja-l);
+}
+
+.estado-confirmed {
+background: rgba(123,184,212,0.15);
+color: var(--celeste-l);
+}
+
+.estado-final {
+background: rgba(255,255,255,0.05);
+color: var(--gris-d);
+}
+
+/* Los estados futuros aparecen apagados                        */
+.estado-muted {
+opacity: 0.35;
+}
+
+.estado-arrow {
+color: var(--gris-d);
+font-size: 12px;
+flex-shrink: 0;
+}
+
+/* ── ERROR DE FORMULARIO ─────────────────────────────────────*/
+.error-msg {
+font-size: 11.5px;
+color: var(--error-l);
+background: rgba(226,75,74,0.08);
+border: 1px solid rgba(226,75,74,0.22);
+border-radius: var(--radius-sm);
+padding: 9px 12px;
+margin-top: 1rem;
+}
+
+/* ── BOTÓN CONFIRMAR ─────────────────────────────────────────
+width: 100% → ocupa todo el ancho de la columna resumen.    */
+.btn-confirmar {
+width: 100%;
+justify-content: center;
+margin-top: 1.25rem;
+padding: 12px;
+font-size: 14px;
+}
+
+/* Botón cancelar como link de texto                            */
+.btn-cancelar {
+display: block;
+text-align: center;
+margin-top: 10px;
+font-size: 12px;
+color: var(--gris-d);
+text-decoration: none;
+padding: 8px;
+border-radius: var(--radius-sm);
+border: 1px solid var(--border);
+transition: all 0.15s;
+}
+
+.btn-cancelar:hover {
+color: var(--blanco);
+border-color: var(--gris-m);
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────
+En pantallas angostas → una sola columna.
+El resumen va debajo del formulario.                         */
+@media (max-width: 860px) {
+.reserva-layout {
+grid-template-columns: 1fr;
+}
+.resumen-col {
+position: static;   /* desactiva el sticky en mobile        */
+}
+.form-grid-2 {
+grid-template-columns: 1fr;
+}
+.time-slots {
+grid-template-columns: repeat(2, 1fr);
+}
+}

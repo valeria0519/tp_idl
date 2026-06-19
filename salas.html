@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyRoom FIUBA — Salas disponibles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/shared.css">
+<link rel="stylesheet" href="style/salas.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<a href="salas.html" class="nav-logo">
+    <div class="logo-mark">SR</div>
+    <span>StudyRoom <span class="logo-fiuba">FIUBA</span></span>
+</a>
+<ul class="nav-links">
+    <li><a href="salas.html" class="nav-link active-link">Salas disponibles</a></li>
+    <li><a href="reserva.html" class="nav-link">Nueva reserva</a></li>
+    <li><a href="confirmacion.html" class="nav-link">Mis reservas</a></li>
+</ul>
+<div class="nav-user">
+    <div class="user-avatar">VH</div>
+    <span class="user-name">Valeria H.</span>
+    <a href="login.html" class="btn-logout">Salir</a>
+</div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- Encabezado -->
+<div class="page-header">
+    <div>
+    <h1 class="page-title">Salas disponibles</h1>
+    <p class="page-sub" id="fecha-label">Cargando...</p>
+    </div>
+    <a href="reserva.html" class="btn-primary">+ Nueva reserva</a>
+</div>
+
+<!-- Stats -->
+<div class="stats-row">
+    <div class="stat-card">
+    <div class="stat-num" style="color:var(--celeste-l);" id="stat-libres">—</div>
+    <div class="stat-label">Libres ahora</div>
+    </div>
+    <div class="stat-card">
+    <div class="stat-num" style="color:var(--naranja-l);" id="stat-ocupadas">—</div>
+    <div class="stat-label">Ocupadas</div>
+    </div>
+    <div class="stat-card">
+    <div class="stat-num" style="color:var(--error-l);" id="stat-mant">—</div>
+    <div class="stat-label">En mantenimiento</div>
+    </div>
+    <div class="stat-card">
+    <div class="stat-num" id="stat-total">—</div>
+    <div class="stat-label">Total de salas</div>
+    </div>
+</div>
+
+<!-- Filtros -->
+<div class="filter-bar">
+    <input class="filter-input" type="date" id="filtro-fecha">
+    <select class="filter-input" id="filtro-hora">
+    <option value="">Cualquier horario</option>
+    <option value="08:00">08:00 – 10:00</option>
+    <option value="10:00">10:00 – 12:00</option>
+    <option value="12:00">12:00 – 14:00</option>
+    <option value="14:00">14:00 – 16:00</option>
+    <option value="16:00">16:00 – 18:00</option>
+    <option value="18:00">18:00 – 20:00</option>
+    </select>
+    <select class="filter-input" id="filtro-cap">
+    <option value="0">Capacidad: todos</option>
+    <option value="4">Cap. ≥ 4</option>
+    <option value="6">Cap. ≥ 6</option>
+    <option value="10">Cap. ≥ 10</option>
+    </select>
+    <select class="filter-input" id="filtro-estado">
+    <option value="todos">Todos los estados</option>
+    <option value="disponible">Solo disponibles</option>
+    </select>
+    <span class="filter-count" id="resultado-count"></span>
+</div>
+
+<!-- Grilla de salas — se genera desde salas.js -->
+<div class="rooms-grid" id="rooms-grid"></div>
+
+<!-- Estado vacío -->
+<div class="empty-state" id="empty-state" style="display:none;">
+    <div class="empty-icon">🔍</div>
+    <div class="empty-title">Sin resultados</div>
+    <p class="empty-sub">No hay salas que coincidan con los filtros. Probá con otro horario o capacidad.</p>
+    <button class="btn-primary" onclick="resetFiltros()">Limpiar filtros</button>
+</div>
+
+</main>
+
+<script src="js/salas.js"></script>
+</body>
+</html>

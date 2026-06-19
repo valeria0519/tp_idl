@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyRoom FIUBA — Panel Administrador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/shared.css">
+<link rel="stylesheet" href="style/admin.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+    NAVBAR — variante admin (naranja)
+══════════════════════════════════════ -->
+<nav class="navbar navbar-admin">
+<a href="admin.html" class="nav-logo">
+    <div class="logo-mark logo-mark-admin">SR</div>
+    <span>StudyRoom <span class="logo-fiuba">FIUBA</span></span>
+    <span class="admin-tag">ADMIN</span>
+</a>
+
+<ul class="nav-links">
+    <li><a href="#reservas"     class="nav-link active-link" onclick="showTab('reservas')">Reservas</a></li>
+    <li><a href="#salas"        class="nav-link"             onclick="showTab('salas')">Salas</a></li>
+    <li><a href="#mantenimiento" class="nav-link"            onclick="showTab('mantenimiento')">Mantenimientos</a></li>
+</ul>
+
+<div class="nav-user">
+    <div class="user-avatar user-avatar-admin">AD</div>
+    <span class="user-name">Administrador</span>
+    <a href="login.html" class="btn-logout">Salir</a>
+</div>
+</nav>
+
+<!-- ══════════════════════════════════════
+    LAYOUT: sidebar + contenido
+══════════════════════════════════════ -->
+<div class="admin-layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-section">
+    <div class="sidebar-label">General</div>
+    <button class="sidebar-item si-active" onclick="showTab('reservas')" id="sb-reservas">
+        <span class="sidebar-dot" style="background:var(--celeste);"></span>
+        Reservas
+    </button>
+    <button class="sidebar-item" onclick="showTab('salas')" id="sb-salas">
+        <span class="sidebar-dot" style="background:var(--naranja);"></span>
+        Salas
+    </button>
+    <button class="sidebar-item" onclick="showTab('mantenimiento')" id="sb-mantenimiento">
+        <span class="sidebar-dot" style="background:var(--error-l);"></span>
+        Mantenimientos
+    </button>
+    </div>
+
+    <div class="sidebar-section">
+    <div class="sidebar-label">Sistema</div>
+    <button class="sidebar-item" onclick="showTab('usuarios')" id="sb-usuarios">
+        <span class="sidebar-dot" style="background:var(--gris-m);"></span>
+        Usuarios
+    </button>
+    </div>
+
+    <div class="sidebar-footer">
+    <a href="login.html" class="sidebar-item" style="color:var(--gris-d);text-decoration:none;">
+        ← Cerrar sesión
+    </a>
+    </div>
+</aside>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="admin-main">
+
+    <!-- ── STATS SIEMPRE VISIBLES ── -->
+    <div class="admin-header">
+    <div>
+        <h1 class="page-title" id="admin-page-title">Reservas</h1>
+        <p class="page-sub" id="admin-page-sub">Gestión de reservas activas</p>
+    </div>
+    <button class="btn-primary btn-amber" id="btn-accion-principal" onclick="abrirModal('reserva')">
+        + Nueva sala
+    </button>
+    </div>
+
+    <div class="admin-stats">
+    <div class="stat-card">
+        <div class="stat-num" style="color:var(--celeste-l);" id="as-reservas">12</div>
+        <div class="stat-label">Reservas hoy</div>
+        <div class="stat-delta delta-up">↑ 3 vs ayer</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num" style="color:var(--naranja-l);" id="as-pendientes">2</div>
+        <div class="stat-label">Pendientes</div>
+        <div class="stat-delta delta-warn">Requieren acción</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num" id="as-salas">6</div>
+        <div class="stat-label">Salas totales</div>
+        <div class="stat-delta delta-up">4 disponibles</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num" style="color:var(--error-l);" id="as-mant">1</div>
+        <div class="stat-label">Mantenimientos</div>
+        <div class="stat-delta" style="color:var(--gris-d);">Sala F-201</div>
+    </div>
+    </div>
+
+    <!-- ════════════════════════════
+        TAB: RESERVAS
+    ════════════════════════════ -->
+    <div class="tab-content active-tab-content" id="tab-reservas">
+    <div class="table-card">
+        <div class="table-head">
+        <div class="table-head-title">Reservas activas</div>
+        <div class="table-head-actions">
+            <select class="filter-input" id="filtro-estado-res" onchange="filtrarReservas()">
+            <option value="todos">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="confirmada">Confirmada</option>
+            </select>
+        </div>
+        </div>
+        <div class="table-scroll">
+        <table class="tbl" id="tbl-reservas">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Estudiante</th>
+                <th>Sala</th>
+                <th>Fecha</th>
+                <th>Horario</th>
+                <th>Personas</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="tbody-reservas">
+            <!-- Se genera desde admin.js -->
+            </tbody>
+        </table>
+        </div>
+    </div>
+    </div>
+
+    <!-- ════════════════════════════
+        TAB: SALAS
+    ════════════════════════════ -->
+    <div class="tab-content" id="tab-salas">
+    <div class="table-card">
+        <div class="table-head">
+        <div class="table-head-title">Estado de salas</div>
+        <button class="btn-primary btn-amber btn-sm" onclick="abrirModal('sala')">+ Nueva sala</button>
+        </div>
+        <div class="table-scroll">
+        <table class="tbl" id="tbl-salas">
+            <thead>
+            <tr>
+                <th>Sala</th>
+                <th>Ubicación</th>
+                <th>Capacidad</th>
+                <th>Equipamiento</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="tbody-salas">
+            <!-- Se genera desde admin.js -->
+            </tbody>
+        </table>
+        </div>
+    </div>
+    </div>
+
+    <!-- ════════════════════════════
+        TAB: MANTENIMIENTOS
+    ════════════════════════════ -->
+    <div class="tab-content" id="tab-mantenimiento">
+    <div class="table-card">
+        <div class="table-head">
+        <div class="table-head-title">Mantenimientos programados</div>
+        <button class="btn-primary btn-amber btn-sm" onclick="abrirModal('mantenimiento')">+ Programar</button>
+        </div>
+        <div class="table-scroll">
+        <table class="tbl">
+            <thead>
+            <tr>
+                <th>Sala</th>
+                <th>Fecha</th>
+                <th>Horario</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="tbody-mant">
+            <!-- Se genera desde admin.js -->
+            </tbody>
+        </table>
+        </div>
+    </div>
+    </div>
+
+    <!-- ════════════════════════════
+        TAB: USUARIOS
+    ════════════════════════════ -->
+    <div class="tab-content" id="tab-usuarios">
+    <div class="table-card">
+        <div class="table-head">
+        <div class="table-head-title">Usuarios registrados</div>
+        </div>
+        <div class="table-scroll">
+        <table class="tbl">
+            <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Reservas</th>
+                <th>Estado</th>
+            </tr>
+            </thead>
+            <tbody id="tbody-usuarios">
+            <!-- Se genera desde admin.js -->
+            </tbody>
+        </table>
+        </div>
+    </div>
+    </div>
+
+</main>
+</div>
+
+<!-- ══════════════════════════════════════
+    MODAL GENÉRICO
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="cerrarModal()">
+<div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+    <div class="modal-title" id="modal-title">Nueva sala</div>
+    <button class="modal-close" onclick="cerrarModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body">
+    <!-- Contenido dinámico desde admin.js -->
+    </div>
+</div>
+</div>
+
+<!-- Toast de notificación -->
+<div class="toast" id="toast"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

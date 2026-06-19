@@ -1,0 +1,177 @@
+/* ============================================================
+SALAS.CSS — StudyRoom FIUBA
+Estilos exclusivos de la página de listado de salas.
+Complementa shared.css (que tiene navbar, stats, filtros).
+============================================================ */
+
+/* ── GRILLA DE SALAS ─────────────────────────────────────────
+display: grid con repeat(auto-fill, minmax()) crea un grid
+responsivo automáticamente:
+- auto-fill: agrega columnas hasta que no entren más.
+- minmax(280px, 1fr): cada columna tiene mínimo 280px
+    y máximo 1fr (fracción del espacio disponible).
+Esto hace que en pantallas grandes haya 3 columnas,
+en medianas 2 y en pequeñas 1, sin @media queries.          */
+.rooms-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 14px;
+}
+
+/* ── CARD DE SALA ────────────────────────────────────────────
+cursor: pointer → indica que la card es clickeable.
+transition: all 0.18s → anima hover suavemente.
+animation: fadeUp → la card aparece subiendo al cargar.
+La variable --delay-i se setea desde JS para escalonar
+la aparición de cada card (efecto "cascada").                */
+.room-card {
+background: rgba(255,255,255,0.03);
+border: 1px solid var(--border);
+border-radius: var(--radius-lg);
+padding: 1.25rem;
+cursor: pointer;
+transition: all 0.18s;
+animation: fadeUp 0.4s ease both;
+animation-delay: var(--delay-i, 0s);
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+/* Hover: resalta con borde celeste y fondo leve               */
+.room-card:hover {
+border-color: var(--celeste);
+background: rgba(123,184,212,0.05);
+transform: translateY(-2px);
+}
+
+/* Card marcada como "sugerida" tiene borde celeste siempre     */
+.room-card.sugerida {
+border-color: var(--celeste);
+background: rgba(123,184,212,0.05);
+}
+
+/* Cards no disponibles se muestran apagadas                    */
+.room-card.unavailable {
+opacity: 0.5;
+cursor: not-allowed;
+}
+
+/* Las cards no disponibles no reaccionan al hover              */
+.room-card.unavailable:hover {
+border-color: var(--border);
+background: rgba(255,255,255,0.03);
+transform: none;
+}
+
+/* ── ETIQUETA "SUGERIDA" ─────────────────────────────────────
+Solo visible en cards con clase .sugerida.
+font-family: 'DM Mono' → fuente monoespaciada para labels.
+letter-spacing y text-transform dan el estilo de "tag".      */
+.room-tag-sugerida {
+font-size: 9px;
+color: var(--celeste-l);
+font-family: 'DM Mono', monospace;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-bottom: -4px;
+}
+
+/* ── PARTE SUPERIOR DE LA CARD ──────────────────────────────
+justify-content: space-between → nombre a la izquierda,
+badge de estado a la derecha.
+align-items: flex-start → alinea los dos al tope si
+el nombre ocupa varias líneas.                               */
+.room-card-top {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 8px;
+}
+
+.room-card-name {
+font-family: 'Syne', sans-serif;
+font-size: 0.95rem;
+font-weight: 700;
+color: var(--blanco);
+line-height: 1.2;
+}
+
+/* Ubicación debajo del nombre en gris tenue                    */
+.room-card-loc {
+font-size: 11px;
+color: var(--gris-d);
+margin-top: 4px;
+}
+
+/* ── CHIPS DE EQUIPAMIENTO ───────────────────────────────────
+flex-wrap: wrap → si no entran en una fila, bajan de línea.
+Cada chip es una "pastilla" con el equipamiento de la sala.  */
+.room-card-chips {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+}
+
+.chip {
+font-size: 10px;
+color: var(--gris-d);
+background: rgba(255,255,255,0.05);
+padding: 3px 9px;
+border-radius: 5px;
+font-family: 'DM Mono', monospace;
+}
+
+/* ── PIE DE LA CARD ──────────────────────────────────────────
+margin-top: auto → empuja el pie al fondo de la card
+independientemente del contenido arriba.
+Esto mantiene el botón siempre al fondo de todas las cards.  */
+.room-card-footer {
+margin-top: auto;
+padding-top: 10px;
+border-top: 1px solid var(--border);
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.room-cap-info {
+font-size: 11px;
+color: var(--gris-d);
+font-family: 'DM Mono', monospace;
+}
+
+/* Botón "Reservar" dentro de la card                           */
+.btn-reservar {
+font-size: 11px;
+padding: 5px 14px;
+border-radius: 6px;
+border: none;
+background: var(--celeste);
+color: var(--navy);
+font-family: 'Syne', sans-serif;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.15s;
+text-decoration: none;
+display: inline-block;
+}
+
+.btn-reservar:hover {
+background: var(--celeste-l);
+transform: translateY(-1px);
+}
+
+/* En cards no disponibles el botón también está apagado        */
+.room-card.unavailable .btn-reservar {
+opacity: 0.4;
+pointer-events: none;  /* deshabilita el click del botón     */
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────
+En pantallas muy pequeñas → 1 columna.                       */
+@media (max-width: 480px) {
+.rooms-grid {
+grid-template-columns: 1fr;
+}
+}

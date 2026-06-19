@@ -1,0 +1,508 @@
+/* ============================================================
+ADMIN.CSS — StudyRoom FIUBA
+Estilos del panel de administración.
+Complementa shared.css (variables, navbar, botones base).
+============================================================ */
+
+/* ── VARIANTE NARANJA DEL NAVBAR ─────────────────────────────
+El admin tiene una variante del navbar con borde naranja
+para distinguirlo visualmente del panel del estudiante.
+Solo sobreescribimos el borde — el resto lo hereda de
+.navbar en shared.css.                                       */
+.navbar-admin {
+border-bottom-color: rgba(232,162,58,0.30);
+}
+
+/* Logo con acento naranja para el admin                        */
+.logo-mark-admin {
+background: var(--naranja) !important;
+/* !important sobreescribe el celeste de shared.css           */
+}
+
+/* Tag "ADMIN" junto al nombre del sistema                      */
+.admin-tag {
+font-size: 9px;
+background: rgba(232,162,58,0.12);
+color: var(--naranja-l);
+padding: 3px 8px;
+border-radius: 100px;
+margin-left: 4px;
+font-family: 'DM Mono', monospace;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+
+/* Avatar del admin en naranja                                  */
+.user-avatar-admin {
+background: rgba(232,162,58,0.12) !important;
+color: var(--naranja-l) !important;
+}
+
+/* ── LAYOUT PRINCIPAL: SIDEBAR + CONTENIDO ───────────────────
+display: grid divide la pantalla en dos columnas:
+- 220px: sidebar fija a la izquierda
+- 1fr: contenido principal ocupa el resto del espacio
+height: calc(100vh - 58px): ocupa toda la pantalla menos
+el navbar (58px de alto).
+overflow: hidden en el contenedor evita scroll doble.        */
+.admin-layout {
+display: grid;
+grid-template-columns: 220px 1fr;
+height: calc(100vh - 58px);
+overflow: hidden;
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────────────
+overflow-y: auto permite scroll dentro del sidebar si hay
+muchos items, sin afectar el resto de la página.
+display: flex + flex-direction: column permite empujar
+el footer al fondo con margin-top: auto.                     */
+.sidebar {
+background: rgba(255,255,255,0.02);
+border-right: 1px solid var(--border);
+padding: 1.25rem 0;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+}
+
+/* Grupo de items del sidebar                                   */
+.sidebar-section {
+margin-bottom: 1.5rem;
+}
+
+/* Label de sección — estilo monoespaciado en mayúsculas        */
+.sidebar-label {
+font-size: 10px;
+color: var(--gris-d);
+letter-spacing: 0.1em;
+text-transform: uppercase;
+font-family: 'DM Mono', monospace;
+padding: 0 1rem 0.5rem;
+}
+
+/* Cada item del sidebar es un botón para poder recibir focus
+y ser accesible con teclado.
+border-left: 2px solid transparent → reserva espacio para
+el indicador activo sin mover el contenido al activarse.     */
+.sidebar-item {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 9px 1rem;
+font-size: 13px;
+color: var(--gris-m);
+cursor: pointer;
+transition: all 0.15s;
+border-left: 2px solid transparent;
+background: none;
+border-top: none;
+border-right: none;
+border-bottom: none;
+width: 100%;
+text-align: left;
+font-family: 'DM Sans', sans-serif;
+}
+
+.sidebar-item:hover {
+color: var(--blanco);
+background: rgba(255,255,255,0.04);
+}
+
+/* Item activo: borde celeste izquierdo + fondo suave           */
+.si-active {
+color: var(--celeste-l) !important;
+background: rgba(123,184,212,0.07) !important;
+border-left-color: var(--celeste) !important;
+}
+
+/* Punto de color junto al nombre del item                      */
+.sidebar-dot {
+width: 6px;
+height: 6px;
+border-radius: 50%;
+flex-shrink: 0;
+}
+
+/* El footer del sidebar se empuja al fondo con margin-top: auto
+Dentro de un flex-column, el último elemento con margin-top:
+auto consume todo el espacio disponible y se va al fondo.    */
+.sidebar-footer {
+margin-top: auto;
+padding-top: 1rem;
+border-top: 1px solid var(--border);
+}
+
+/* ── CONTENIDO PRINCIPAL ─────────────────────────────────────
+overflow-y: auto permite scroll solo en el contenido,
+no en toda la página — el sidebar y navbar quedan fijos.     */
+.admin-main {
+overflow-y: auto;
+padding: 1.75rem 2rem;
+}
+
+/* ── HEADER DEL ADMIN ────────────────────────────────────────
+Título de la sección actual + botón de acción principal.
+justify-content: space-between separa título y botón.        */
+.admin-header {
+display: flex;
+align-items: flex-start;
+justify-content: space-between;
+margin-bottom: 1.5rem;
+gap: 1rem;
+flex-wrap: wrap;
+}
+
+/* ── STATS DEL ADMIN ─────────────────────────────────────────
+4 columnas iguales con grid.
+Las stats siempre se muestran independientemente del tab.    */
+.admin-stats {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 10px;
+margin-bottom: 1.75rem;
+}
+
+/* Delta de cambio debajo del número (ej: "↑ 3 vs ayer")       */
+.stat-delta {
+font-size: 11px;
+margin-top: 4px;
+}
+
+.delta-up   { color: var(--celeste-l); }
+.delta-warn { color: var(--naranja-l); }
+
+/* ── TABS DE CONTENIDO ───────────────────────────────────────
+Cada tab es un div que se muestra u oculta con JS.
+display: none oculta el tab por defecto.
+La clase .active-tab-content lo muestra.
+animation: fadeUp crea una entrada suave al cambiar de tab.  */
+.tab-content {
+display: none;
+}
+
+.tab-content.active-tab-content {
+display: block;
+animation: fadeUp 0.25s ease both;
+}
+
+/* ── CARD DE TABLA ───────────────────────────────────────────
+Contenedor de cada tabla con fondo y borde.
+overflow: hidden → los bordes redondeados se aplican
+también al encabezado de la tabla dentro.                    */
+.table-card {
+background: rgba(255,255,255,0.02);
+border: 1px solid var(--border);
+border-radius: var(--radius-lg);
+overflow: hidden;
+margin-bottom: 1.25rem;
+}
+
+/* Encabezado de la card de tabla                               */
+.table-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1rem 1.25rem;
+border-bottom: 1px solid var(--border);
+}
+
+.table-head-title {
+font-family: 'Syne', sans-serif;
+font-size: 0.9rem;
+font-weight: 700;
+color: var(--blanco);
+}
+
+.table-head-actions {
+display: flex;
+gap: 8px;
+align-items: center;
+}
+
+/* overflow-x: auto → scroll horizontal en tablas anchas
+en lugar de romper el layout.                                */
+.table-scroll {
+overflow-x: auto;
+}
+
+/* ── TABLA ───────────────────────────────────────────────────
+width: 100% → ocupa todo el ancho del contenedor.
+border-collapse: collapse → elimina el espacio doble entre
+celdas (el comportamiento por defecto de las tablas HTML).   */
+.tbl {
+width: 100%;
+border-collapse: collapse;
+}
+
+/* Encabezados de columna — monoespaciados en mayúsculas        */
+.tbl th {
+font-size: 10px;
+color: var(--gris-d);
+text-transform: uppercase;
+letter-spacing: 0.07em;
+font-family: 'DM Mono', monospace;
+font-weight: 400;
+padding: 9px 14px;
+text-align: left;
+border-bottom: 1px solid var(--border);
+background: rgba(255,255,255,0.01);
+white-space: nowrap;
+}
+
+/* Celdas de datos                                              */
+.tbl td {
+font-size: 12px;
+color: var(--gris-m);
+padding: 10px 14px;
+border-bottom: 1px solid rgba(255,255,255,0.03);
+vertical-align: middle;
+}
+
+/* Última fila sin borde inferior                               */
+.tbl tbody tr:last-child td {
+border-bottom: none;
+}
+
+/* Hover en filas — feedback visual al pasar el mouse           */
+.tbl tbody tr:hover td {
+background: rgba(255,255,255,0.02);
+}
+
+/* Celda de texto en fuente monoespaciada (IDs, fechas, horas)  */
+.tbl td.mono {
+font-family: 'DM Mono', monospace;
+font-size: 11px;
+}
+
+/* Celda con texto resaltado (nombres)                          */
+.tbl td.bold {
+color: var(--blanco);
+font-weight: 500;
+}
+
+/* ── BOTONES DE ACCIÓN EN TABLA ──────────────────────────────
+Pequeños botones dentro de las celdas de la tabla.
+Tienen tamaño reducido para no dominar la fila.              */
+.action-btn {
+font-size: 10px;
+padding: 4px 11px;
+border-radius: 5px;
+border: 1px solid var(--border);
+background: transparent;
+color: var(--gris-d);
+cursor: pointer;
+font-family: 'DM Sans', sans-serif;
+transition: all 0.15s;
+white-space: nowrap;
+}
+
+.action-btn:hover {
+border-color: var(--celeste-l);
+color: var(--celeste-l);
+}
+
+/* Variante peligrosa (cancelar, eliminar)                      */
+.action-btn.danger:hover {
+border-color: var(--error-l);
+color: var(--error-l);
+}
+
+/* Variante de aprobación (confirmar)                           */
+.action-btn.approve:hover {
+border-color: var(--celeste);
+color: var(--celeste-l);
+background: rgba(123,184,212,0.08);
+}
+
+/* Grupo de botones en una celda                                */
+.action-group {
+display: flex;
+gap: 6px;
+}
+
+/* Variante pequeña del botón primario para usar en tablas      */
+.btn-sm {
+font-size: 12px !important;
+padding: 6px 14px !important;
+}
+
+/* ── MODAL ───────────────────────────────────────────────────
+El overlay cubre toda la pantalla con fondo semitransparente.
+position: fixed → queda sobre todo el contenido.
+display: flex + align/justify: center → centra la card.
+opacity: 0 + pointer-events: none → oculto sin ocupar
+espacio en el DOM, listo para animar.                        */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(11,20,38,0.75);
+backdrop-filter: blur(4px);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 200;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.2s;
+padding: 1rem;
+}
+
+/* Al agregar .modal-open desde JS → se muestra                 */
+.modal-overlay.modal-open {
+opacity: 1;
+pointer-events: all;
+}
+
+/* Card del modal con animación de entrada                      */
+.modal-card {
+background: var(--navy-mid);
+border: 1px solid var(--borderf);
+border-radius: var(--radius-xl);
+width: 100%;
+max-width: 480px;
+max-height: 90vh;
+overflow-y: auto;
+transform: scale(0.95) translateY(8px);
+transition: transform 0.2s;
+}
+
+.modal-overlay.modal-open .modal-card {
+transform: scale(1) translateY(0);
+}
+
+.modal-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 1.5rem 1.75rem 1rem;
+border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+font-family: 'Syne', sans-serif;
+font-size: 1rem;
+font-weight: 700;
+color: var(--blanco);
+}
+
+.modal-close {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+border: 1px solid var(--border);
+background: transparent;
+color: var(--gris-d);
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 12px;
+transition: all 0.15s;
+}
+
+.modal-close:hover {
+border-color: var(--error-l);
+color: var(--error-l);
+}
+
+.modal-body {
+padding: 1.5rem 1.75rem;
+}
+
+/* Grupos de formulario dentro del modal                        */
+.modal-form-group {
+margin-bottom: 1rem;
+}
+
+.modal-label {
+display: block;
+font-size: 10.5px;
+color: var(--gris-d);
+margin-bottom: 6px;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+font-family: 'DM Mono', monospace;
+}
+
+.modal-input {
+width: 100%;
+padding: 10px 13px;
+background: rgba(255,255,255,0.04);
+border: 1px solid var(--border);
+border-radius: var(--radius-sm);
+color: var(--blanco);
+font-size: 13px;
+font-family: 'DM Sans', sans-serif;
+outline: none;
+transition: border-color 0.15s;
+}
+
+.modal-input:focus {
+border-color: var(--celeste);
+box-shadow: 0 0 0 3px rgba(123,184,212,0.10);
+}
+
+.modal-input option {
+background: var(--navy-mid);
+}
+
+.modal-footer {
+display: flex;
+gap: 8px;
+justify-content: flex-end;
+padding-top: 1rem;
+border-top: 1px solid var(--border);
+margin-top: 1rem;
+}
+
+/* ── TOAST DE NOTIFICACIÓN ───────────────────────────────────
+Pequeño mensaje que aparece en la esquina inferior derecha
+para confirmar acciones (confirmar reserva, cancelar, etc.).
+position: fixed → siempre visible sobre el contenido.
+transform: translateY(100px) → empieza fuera de la pantalla.
+transition → anima la entrada/salida.                        */
+.toast {
+position: fixed;
+bottom: 1.5rem;
+right: 1.5rem;
+background: var(--navy-mid);
+border: 1px solid var(--borderf);
+border-radius: var(--radius-md);
+padding: 10px 18px;
+font-size: 12px;
+color: var(--blanco);
+font-family: 'DM Sans', sans-serif;
+z-index: 300;
+transform: translateY(80px);
+opacity: 0;
+transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+pointer-events: none;
+}
+
+/* Al agregar .toast-show → aparece con animación              */
+.toast.toast-show {
+transform: translateY(0);
+opacity: 1;
+}
+
+.toast.toast-ok   { border-color: var(--celeste);  color: var(--celeste-l); }
+.toast.toast-warn { border-color: var(--naranja);  color: var(--naranja-l); }
+.toast.toast-err  { border-color: var(--error);    color: var(--error-l);   }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────
+En pantallas angostas → ocultar sidebar y usar ancho completo */
+@media (max-width: 900px) {
+.admin-layout {
+grid-template-columns: 1fr;
+}
+.sidebar { display: none; }   /* sidebar oculta en mobile    */
+.admin-stats { grid-template-columns: repeat(2, 1fr); }
+.admin-main { padding: 1rem; }
+}
+
+@media (max-width: 600px) {
+.admin-stats { grid-template-columns: 1fr 1fr; }
+.navbar { padding: 0 1rem; }
+.nav-links { display: none; }
+}

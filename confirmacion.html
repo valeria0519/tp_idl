@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyRoom FIUBA — Reserva confirmada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/shared.css">
+<link rel="stylesheet" href="style/confirmacion.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<a href="salas.html" class="nav-logo">
+    <div class="logo-mark">SR</div>
+    <span>StudyRoom <span class="logo-fiuba">FIUBA</span></span>
+</a>
+<ul class="nav-links">
+    <li><a href="salas.html" class="nav-link">Salas disponibles</a></li>
+    <li><a href="reserva.html" class="nav-link">Nueva reserva</a></li>
+    <li><a href="confirmacion.html" class="nav-link active-link">Mis reservas</a></li>
+</ul>
+<div class="nav-user">
+    <div class="user-avatar">VH</div>
+    <span class="user-name">Valeria H.</span>
+    <a href="login.html" class="btn-logout">Salir</a>
+</div>
+</nav>
+
+<!-- MAIN -->
+<main class="main confirm-main">
+
+<!-- CARD DE CONFIRMACIÓN -->
+<div class="confirm-card">
+
+    <!-- Ícono animado -->
+    <div class="confirm-icon">✓</div>
+
+    <h1 class="confirm-title">¡Reserva creada!</h1>
+    <p class="confirm-sub">
+    Tu turno fue registrado correctamente.<br>
+    El sistema actualizará el estado automáticamente.
+    </p>
+
+    <!-- Badge de estado -->
+    <div class="confirm-badge">
+    <div class="badge-dot-state"></div>
+    Estado: pendiente de confirmación
+    </div>
+
+    <!-- Detalles de la reserva -->
+    <div class="confirm-details" id="confirm-details">
+    <!-- Se llena desde confirmacion.js -->
+    </div>
+
+    <!-- Flujo de estados -->
+    <div class="estado-flow-confirm">
+    <div class="estado-item active-state">
+        <div class="estado-circle">1</div>
+        <div class="estado-info">
+        <div class="estado-nombre">Pendiente</div>
+        <div class="estado-desc">Reserva registrada</div>
+        </div>
+    </div>
+    <div class="estado-line"></div>
+    <div class="estado-item">
+        <div class="estado-circle muted-circle">2</div>
+        <div class="estado-info">
+        <div class="estado-nombre muted-text">Confirmada</div>
+        <div class="estado-desc">Admin aprueba</div>
+        </div>
+    </div>
+    <div class="estado-line"></div>
+    <div class="estado-item">
+        <div class="estado-circle muted-circle">3</div>
+        <div class="estado-info">
+        <div class="estado-nombre muted-text">Finalizada</div>
+        <div class="estado-desc">Uso completado</div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="confirm-actions">
+    <a href="reserva.html" class="btn-secondary">Nueva reserva</a>
+    <a href="salas.html" class="btn-primary">Ver salas disponibles →</a>
+    </div>
+
+</div>
+
+<!-- HISTORIAL DE RESERVAS -->
+<div class="historial-section">
+    <h2 class="historial-title">Mis reservas activas</h2>
+    <div class="historial-list" id="historial-list">
+    <!-- Se llena desde confirmacion.js -->
+    </div>
+</div>
+
+</main>
+
+<script src="js/confirmacion.js"></script>
+</body>
+</html>

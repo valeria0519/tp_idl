@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyRoom FIUBA — Ingresar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/shared.css">
+<link rel="stylesheet" href="style/login.css">
+</head>
+<body>
+
+<div class="login-page">
+
+<!-- GLOW DECORATIVO -->
+<div class="login-glow"></div>
+
+<div class="login-card">
+
+    <!-- Logo -->
+    <div class="login-logo">
+    <div class="logo-mark">SR</div>
+    <div>
+        <div class="login-logo-name">StudyRoom FIUBA</div>
+        <div class="login-logo-sub">Sistema de reservas universitarias</div>
+    </div>
+    </div>
+
+    <!-- Badge estado -->
+    <div class="system-badge">
+    <div class="badge-dot"></div>
+    Sistema activo
+    </div>
+
+    <!-- Tabs de rol -->
+    <div class="role-tabs">
+    <button class="role-tab active-student" id="tab-student" onclick="selectRole('student')">
+        🎓 Estudiante
+    </button>
+    <button class="role-tab" id="tab-admin" onclick="selectRole('admin')">
+        🏛️ Administrador
+    </button>
+    </div>
+
+    <!-- Formulario -->
+    <div class="form-group">
+    <label class="form-label" for="input-email">Email universitario</label>
+    <input
+        class="form-input"
+        id="input-email"
+        type="email"
+        placeholder="nombre@fi.uba.ar"
+        autocomplete="email"
+    >
+    </div>
+
+    <div class="form-group">
+    <label class="form-label" for="input-password">Contraseña</label>
+    <input
+        class="form-input"
+        id="input-password"
+        type="password"
+        placeholder="••••••••"
+        autocomplete="current-password"
+    >
+    <span class="forgot" onclick="">¿Olvidaste tu contraseña?</span>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div class="error-msg" id="error-msg">
+    ⚠ Completá todos los campos para continuar.
+    </div>
+
+    <!-- Botón de ingreso -->
+    <button class="btn-login btn-student" id="btn-login" onclick="handleLogin()">
+    Ingresar al sistema →
+    </button>
+
+    <!-- Divider -->
+    <div class="login-divider">
+    <span>acceso restringido · solo usuarios FIUBA</span>
+    </div>
+
+    <p class="login-footer">
+    ¿Problemas para ingresar? Escribinos a
+    <span class="footer-email">soporte@fi.uba.ar</span>
+    </p>
+
+</div>
+
+<div class="site-label">studyroom.fiuba.edu.ar</div>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

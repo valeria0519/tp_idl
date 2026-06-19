@@ -1,0 +1,337 @@
+/* ============================================================
+  LOGIN.CSS — StudyRoom FIUBA
+  Estilos exclusivos de la pantalla de ingreso.
+  Importa las variables de shared.css.
+  ============================================================ */
+
+/* ── CONTENEDOR PRINCIPAL ────────────────────────────────────
+  min-height: 100vh asegura que el fondo ocupe toda la
+  pantalla aunque el contenido sea corto.
+  display: flex + align/justify: center centra la card
+  tanto horizontal como verticalmente.
+  overflow: hidden evita scrollbars causados por el glow.     */
+.login-page {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 2rem;
+position: relative;
+overflow: hidden;
+}
+
+/* ── GLOW DECORATIVO ─────────────────────────────────────────
+  Círculo de luz difusa detrás de la card.
+  position: absolute → relativo al .login-page.
+  border-radius: 50% → lo convierte en círculo perfecto.
+  transform: translate(-50%, -50%) → centra el círculo
+  partiendo desde top:50% left:50%.
+  pointer-events: none → no interfiere con clicks del usuario. */
+.login-glow {
+position: absolute;
+width: 700px;
+height: 700px;
+border-radius: 50%;
+background: radial-gradient(
+  circle,
+  rgba(123,184,212,0.10) 0%,
+  transparent 70%
+);
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+pointer-events: none;
+z-index: 0;
+}
+
+/* ── CARD ────────────────────────────────────────────────────
+  z-index: 1 asegura que la card quede por encima del glow
+  y el grid de fondo (ambos en z-index: 0).
+  animation: fadeUp viene definida en shared.css y anima
+  la entrada de la card desde abajo.                          */
+.login-card {
+background: var(--navy-mid);
+border: 1px solid var(--borderf);
+border-radius: var(--radius-xl);
+padding: 2.5rem 2.25rem;
+width: 100%;
+max-width: 420px;
+box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+position: relative;
+z-index: 1;
+animation: fadeUp 0.4s ease both;
+}
+
+/* ── LOGO DENTRO DE LA CARD ──────────────────────────────────
+  gap: 12px separa el ícono cuadrado del bloque de texto.     */
+.login-logo {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 1.75rem;
+}
+
+.login-logo-name {
+font-family: 'Syne', sans-serif;
+font-size: 1.05rem;
+font-weight: 800;
+color: var(--blanco);
+line-height: 1.2;
+}
+
+.login-logo-sub {
+font-size: 0.72rem;
+color: var(--gris-d);
+margin-top: 2px;
+font-weight: 300;
+}
+
+/* ── BADGE "SISTEMA ACTIVO" ──────────────────────────────────
+  inline-flex: el badge se ajusta al contenido pero con
+  propiedades flex para alinear punto y texto.
+  border-radius: 100px → forma de píldora perfecta.           */
+.system-badge {
+display: inline-flex;
+align-items: center;
+gap: 7px;
+background: rgba(123,184,212,0.08);
+border: 1px solid var(--border);
+border-radius: 100px;
+padding: 5px 13px;
+font-size: 10px;
+color: var(--celeste-l);
+font-family: 'DM Mono', monospace;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+margin-bottom: 1.75rem;
+}
+
+/* Punto verde animado — indica que el sistema está en línea   */
+.badge-dot {
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: var(--celeste);
+/* animation: nombre duración tipo iteraciones               */
+animation: pulse 2s ease-in-out infinite;
+}
+
+/* @keyframes define los estados de la animación.
+  0% y 100% son el estado inicial/final (iguales = loop suave).
+  50% es el punto medio de la animación.                       */
+@keyframes pulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50%       { opacity: 0.4; transform: scale(1.4); }
+}
+
+/* ── TABS DE ROL ─────────────────────────────────────────────
+  Los dos tabs deben ocupar el mismo ancho → flex: 1 en cada
+  tab divide el espacio disponible en partes iguales.          */
+.role-tabs {
+display: flex;
+gap: 6px;
+margin-bottom: 1.75rem;
+}
+
+.role-tab {
+flex: 1;
+padding: 9px 10px;
+border-radius: var(--radius-sm);
+border: 1px solid var(--border);
+background: transparent;
+font-size: 13px;
+font-family: 'DM Sans', sans-serif;
+color: var(--gris-m);
+cursor: pointer;
+/* transition: all → anima cualquier cambio de propiedad     */
+transition: all 0.15s;
+text-align: center;
+}
+
+/* Estado activo Estudiante → celeste                           */
+.role-tab.active-student {
+background: rgba(123,184,212,0.12);
+border-color: var(--celeste);
+color: var(--celeste-l);
+}
+
+/* Estado activo Admin → naranja                                */
+.role-tab.active-admin {
+background: rgba(232,162,58,0.12);
+border-color: var(--naranja);
+color: var(--naranja-l);
+}
+
+/* ── GRUPOS DE FORMULARIO ────────────────────────────────────
+  Cada grupo agrupa label + input para manejar el espaciado
+  entre campos de forma consistente.                           */
+.form-group {
+margin-bottom: 1.1rem;
+}
+
+/* display: block → el label ocupa su propia línea.
+  letter-spacing en mayúsculas mejora la legibilidad.          */
+.form-label {
+display: block;
+font-size: 10.5px;
+color: var(--gris-d);
+margin-bottom: 6px;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+font-family: 'DM Mono', monospace;
+}
+
+/* width: 100% → ocupa todo el ancho del card.
+  outline: none → elimina el borde azul del navegador.
+  Lo reemplazamos con :focus personalizado abajo.              */
+.form-input {
+width: 100%;
+padding: 11px 14px;
+background: rgba(255,255,255,0.04);
+border: 1px solid var(--border);
+border-radius: var(--radius-sm);
+color: var(--blanco);
+font-size: 14px;
+font-family: 'DM Sans', sans-serif;
+outline: none;
+transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* :focus se activa cuando el usuario hace click/tab al input.
+  box-shadow con 0 spread crea el "halo" de enfoque.           */
+.form-input:focus {
+border-color: var(--celeste);
+box-shadow: 0 0 0 3px rgba(123,184,212,0.12);
+}
+
+.form-input::placeholder {
+color: var(--gris-d);
+}
+
+/* Link de "olvidaste contraseña" alineado a la derecha         */
+.forgot {
+display: block;
+text-align: right;
+font-size: 11px;
+color: var(--gris-d);
+margin-top: 6px;
+cursor: pointer;
+transition: color 0.15s;
+}
+
+.forgot:hover {
+color: var(--celeste-l);
+}
+
+/* ── MENSAJE DE ERROR ────────────────────────────────────────
+  display: none → oculto por defecto.
+  Al agregar la clase .show desde JS → display: flex para
+  alinear el ícono y el texto en una fila.                     */
+.error-msg {
+display: none;
+align-items: center;
+gap: 7px;
+font-size: 12px;
+color: var(--error-l);
+background: rgba(226,75,74,0.08);
+border: 1px solid rgba(226,75,74,0.22);
+border-radius: var(--radius-sm);
+padding: 9px 12px;
+margin-top: 0.5rem;
+}
+
+.error-msg.show {
+display: flex;
+}
+
+/* ── BOTÓN DE LOGIN ──────────────────────────────────────────
+  width: 100% → ocupa todo el ancho del card.
+  border: none → elimina borde por defecto de <button>.
+  transform: translateY(-1px) en hover → efecto de "levantar". */
+.btn-login {
+width: 100%;
+padding: 12px;
+border-radius: var(--radius-sm);
+border: none;
+font-family: 'Syne', sans-serif;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.15s;
+margin-top: 1.25rem;
+letter-spacing: -0.01em;
+}
+
+/* Variante celeste para estudiante                             */
+.btn-student {
+background: var(--celeste);
+color: var(--navy);
+}
+
+.btn-student:hover {
+background: var(--celeste-l);
+transform: translateY(-1px);
+}
+
+/* Variante naranja para administrador                          */
+.btn-admin-login {
+background: var(--naranja);
+color: var(--navy);
+}
+
+.btn-admin-login:hover {
+background: var(--naranja-l);
+transform: translateY(-1px);
+}
+
+/* ── DIVIDER ─────────────────────────────────────────────────
+  Línea horizontal con texto en el medio.
+  ::before y ::after con flex: 1 crean las líneas laterales.
+  El <span> con el texto flota naturalmente en el centro.      */
+.login-divider {
+display: flex;
+align-items: center;
+gap: 10px;
+margin: 1.5rem 0 1rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+content: '';
+flex: 1;
+height: 1px;
+background: var(--border);
+}
+
+.login-divider span {
+font-size: 10px;
+color: var(--gris-d);
+white-space: nowrap;
+font-family: 'DM Mono', monospace;
+letter-spacing: 0.04em;
+}
+
+/* ── FOOTER DE LA CARD ───────────────────────────────────────*/
+.login-footer {
+text-align: center;
+font-size: 11px;
+color: var(--gris-d);
+line-height: 1.6;
+}
+
+.footer-email {
+color: var(--celeste-l);
+}
+
+/* ── LABEL INFERIOR DE SITIO ─────────────────────────────────
+  position: fixed → anclado al viewport, no al contenido.     */
+.site-label {
+position: fixed;
+bottom: 1.5rem;
+font-size: 10px;
+color: var(--gris-d);
+font-family: 'DM Mono', monospace;
+letter-spacing: 0.06em;
+z-index: 1;
+}
